@@ -79,4 +79,4 @@ All options can be configured in `scripts/NFSMW_ControllerSupport.ini`:
 ## Credits
 
 - **nlg** — Providing the IDA Pro database for NFS Most Wanted.
-- **ThirteenAG** — Referred to for initial research on DirectInput hooks and texture injection.
+- **ThirteenAG** — Referred to for initial research.
