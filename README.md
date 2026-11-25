@@ -79,4 +79,5 @@ All options can be configured in `scripts/NFSMW_ControllerSupport.ini`:
 ## Credits
 
 - **nlg** — Providing the IDA Pro database for NFS Most Wanted.
+- **Plajer** — Tester and Bug Findings.
 - **ThirteenAG** — Referred to for initial research.
