@@ -1,4 +1,4 @@
-# NFSMW_Controller Support
+# NFSMW_Controller Support ![Latest Release Downloads](https://img.shields.io/github/downloads/CiPH3R-88/NFSMW_ControllerSupport/latest/total)
 
 A lightweight, modern standalone controller plugin for **Need for Speed: Most Wanted (2005) v1.3**, built from the ground up with clean C++ and reverse engineering in IDA Pro.
 
