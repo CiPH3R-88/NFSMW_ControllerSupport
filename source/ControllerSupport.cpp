@@ -2,10 +2,12 @@
 #include <filesystem>
 #include <string>
 #include "ControllerSupport.h"
+#include "ControllerDefaults.h"
+#include "ControllerRumble.h"
 
 struct ControllerConfig {
     int   Mode = 3;                  // 0 = Off, 1 = Xbox, 2 = PlayStation, 3 = Auto Detect
-    float LeftStickDeadzone = 10.0f;
+    float LeftStickDeadzone = 30.0f;
     float RightStickDeadzone = 10.0f;
     std::filesystem::path GamePath;
     std::filesystem::path IniPath;
@@ -18,12 +20,6 @@ struct ControllerConfig {
         IniPath = GamePath / "scripts" / "NFSMW_ControllerSupport.ini";
         if (!std::filesystem::exists(IniPath)) {
             IniPath = GamePath / "NFSMW_ControllerSupport.ini";
-        }
-        if (!std::filesystem::exists(IniPath)) {
-            IniPath = GamePath / "scripts" / "ControllerSupport.ini";
-        }
-        if (!std::filesystem::exists(IniPath)) {
-            IniPath = GamePath / "ControllerSupport.ini";
         }
 
         std::string iniStr = IniPath.string();
@@ -40,7 +36,7 @@ struct ControllerConfig {
         }
 
         char leftDzBuf[64] = { 0 };
-        GetPrivateProfileStringA("CONTROLLER", "LeftStickDeadzone", "10.0", leftDzBuf, sizeof(leftDzBuf), iniStr.c_str());
+        GetPrivateProfileStringA("CONTROLLER", "LeftStickDeadzone", "30.0", leftDzBuf, sizeof(leftDzBuf), iniStr.c_str());
         LeftStickDeadzone = static_cast<float>(atof(leftDzBuf));
 
         char rightDzBuf[64] = { 0 };
@@ -64,6 +60,10 @@ static void InitializeMod() {
         g_ControllerConfig.RightStickDeadzone,
         g_ControllerConfig.GamePath
     );
+
+    ControllerDefaults::Init();
+    ControllerRumble::LoadConfig(g_ControllerConfig.IniPath.string());
+    ControllerRumble::Init();
 }
 
 BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
